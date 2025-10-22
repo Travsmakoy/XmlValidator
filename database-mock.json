@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "project_id": "PRJ001",
+    "project_name": "Al Raha garden",
+    "property_name": null,
+    "phase_name": null,
+    "community": "Al Raha Gardens",
+    "sub_community": "Al Raha Gardens",
+    "city": "Abu Dhabi",
+    "state": "Abu Dhabi",
+    "country": "UAE",
+    "created_at": "2025-01-15T10:00:00Z",
+    "updated_at": "2025-01-15T10:00:00Z"
+  },
+  {
+    "id": 2,
+    "project_id": "PRJ002",
+    "project_name": "Pixel",
+    "property_name": null,
+    "phase_name": null,
+    "community": "Discovery Gardens",
+    "sub_community": null,
+    "city": "Dubai",
+    "state": "Dubai",
+    "country": "UAE",
+    "created_at": "2025-01-16T11:00:00Z",
+    "updated_at": "2025-01-16T11:00:00Z"
+  }
+]
+
