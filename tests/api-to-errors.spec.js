@@ -259,7 +259,20 @@ test.describe('Typesense API Validation', () => {
     );
 
     // Assert that all errored entities are correctly excluded
-    expect(incorrectlyIncludedCount).toBe(0);
+    if (incorrectlyIncludedCount > 0) {
+      const failedEntities = incorrectlyIncluded
+        .map(
+          (e) =>
+            `\n  - "${e.entityName}" (${e.entityType}) - Found in field: ${e.foundInField}, Errors: ${e.errorFields.join(', ')}`
+        )
+        .join('');
+      expect(
+        incorrectlyIncludedCount,
+        `Found ${incorrectlyIncludedCount} entities with errors in the API:${failedEntities}`
+      ).toBe(0);
+    } else {
+      expect(incorrectlyIncludedCount).toBe(0);
+    }
   });
 
   test('should validate error fields against API data', async () => {
