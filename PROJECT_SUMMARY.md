@@ -179,7 +179,7 @@ npm run format:check
 ```javascript
 const API_CONFIG = {
   COLLECTION_PATH: '/collections/properties/documents/search',
-  API_KEY: 'my-api-key',
+  API_KEY: '[TYPESENSE_API_KEY from .env]',
   PER_PAGE: 250,
 };
 ```
@@ -330,7 +330,7 @@ if (error == null) return;
 ```javascript
 const API_CONFIG = {
   COLLECTION_PATH: '/api',
-  API_KEY: 'my-api-key',
+  API_KEY: '[TYPESENSE_API_KEY from .env]',
 };
 
 if (error === null) {

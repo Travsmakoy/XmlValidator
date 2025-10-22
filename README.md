@@ -105,42 +105,46 @@ npm run format:check
 
 ### API Endpoint
 
-The API endpoint is configured in `playwright.config.js`:
+The API endpoint is configured via environment variables in `.env`:
 
 ```javascript
-baseURL: 'http://192.168.1.207:8108'
+baseURL: process.env.TYPESENSE_API_URL
 ```
+
+See `.env.example` for configuration template.
 
 ### API Credentials
 
-API key is set in both test files:
+API credentials are loaded from environment variables:
 
 ```javascript
 const API_CONFIG = {
-  COLLECTION_PATH: '/collections/properties/documents/search',
-  API_KEY: 'my-api-key',
+  COLLECTION_PATH: process.env.TYPESENSE_COLLECTION_PATH,
+  API_KEY: process.env.TYPESENSE_API_KEY,
   PER_PAGE: 250,
 };
 ```
 
+**Setup:** Copy `.env.example` to `.env` and add your credentials.
+
 ### Database Configuration
 
-Database connection is configured in `tests/api-to-database.spec.js`:
+Database connection is configured via environment variables:
 
 ```javascript
 const DB_CONFIG = {
-  type: 'postgresql',
-  host: '74.243.236.83',
-  port: 5433,
-  user: 'postgres',
-  password: 'xld1IaeG0vqm',
-  database: 'aqary',
+  type: process.env.DB_TYPE || 'postgresql',
+  host: process.env.DB_HOST,
+  port: parseInt(process.env.DB_PORT) || 5432,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_DATABASE,
   tables: ['projects', 'property', 'phases'],
   ssl: false,
 };
 ```
 
-**Security Note:** For production, move sensitive credentials to environment variables using a `.env` file.
+**Setup:** Configure your database credentials in `.env` file. See `ENVIRONMENT_SETUP.md` for details.
 
 ## 🧪 Test Coverage
 
@@ -346,7 +350,7 @@ Bidirectional validation ensuring **no overlap** between errors and database:
 ## 📖 API Endpoint Details
 
 ```
-GET http://192.168.1.207:8108/collections/properties/documents/search
+GET {TYPESENSE_API_URL}/collections/properties/documents/search
 
 Query Parameters:
   - q: * (search all)
@@ -354,8 +358,10 @@ Query Parameters:
   - per_page: 250
 
 Headers:
-  - X-TYPESENSE-API-KEY: my-api-key
+  - X-TYPESENSE-API-KEY: {TYPESENSE_API_KEY}
 ```
+
+**Note:** Actual values are loaded from `.env` file. See `ENVIRONMENT_SETUP.md` for configuration.
 
 ## 📝 CSV Format
 
@@ -567,16 +573,18 @@ The Allure report includes:
 
 ### Common Issues
 
-- **API not accessible**: Check that `http://192.168.1.207:8108` is reachable
-- **Wrong API key**: Verify the API key in test files
+- **API not accessible**: Check that your `TYPESENSE_API_URL` in `.env` is reachable
+- **Wrong API key**: Verify `TYPESENSE_API_KEY` in your `.env` file
+- **Missing .env file**: Copy `.env.example` to `.env` and configure your credentials
 - **CSV not found**: Ensure `errors.csv` is in the root directory
 - **Node version**: Use Node.js v16 or higher
 - **Allure command not found**: Ensure `allure-commandline` is installed via npm
 
 ### Database Issues
 
-- **Connection timeout**: Verify database host `74.243.236.83` and port `5433` are accessible
-- **Authentication failed**: Check PostgreSQL username and password in `DB_CONFIG`
+- **Connection timeout**: Verify `DB_HOST` and `DB_PORT` in your `.env` file are accessible
+- **Authentication failed**: Check `DB_USER` and `DB_PASSWORD` in your `.env` file
+- **Missing .env file**: Ensure you've created `.env` from `.env.example` with your credentials
 - **Table not found**: Ensure `projects`, `property`, and `phases` tables exist in the database
 - **Query timeout**: Database queries are executed individually for each property name; ensure good network connection
 

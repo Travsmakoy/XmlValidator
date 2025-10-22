@@ -11,7 +11,7 @@ Your API-to-Database validation is now connected to the **production PostgreSQL 
 | Parameter | Value |
 |-----------|-------|
 | **Database Type** | PostgreSQL |
-| **Host** | 74.243.236.83 |
+| **Host** | [DB_HOST from .env] |
 | **Port** | 5433 |
 | **Database** | aqary |
 | **Table** | projects |
@@ -128,10 +128,10 @@ npx playwright show-report
 ```javascript
 const DB_CONFIG = {
   type: 'postgresql',
-  host: '74.243.236.83',
+  host: '[DB_HOST from .env]',
   port: 5433,
   user: 'postgres',
-  password: 'xld1IaeG0vqm',
+  password: '[DB_PASSWORD from .env]',
   database: 'aqary',
   table: 'projects', // Change to 'property' for property-level validation
   ssl: false,

@@ -49,7 +49,7 @@ The project enforces the following rules:
 ```javascript
 const API_CONFIG = {
   COLLECTION_PATH: '/collections/properties/documents/search',
-  API_KEY: 'my-api-key',
+  API_KEY: '[TYPESENSE_API_KEY from .env]',
   PER_PAGE: 250,
 };
 
@@ -194,13 +194,13 @@ XMLVALIDATOR/
 ```javascript
 // Before
 const response = await request.get('/collections/properties/documents/search', {
-  headers: { 'X-TYPESENSE-API-KEY': 'my-api-key' },
+  headers: { 'X-TYPESENSE-API-KEY': '[TYPESENSE_API_KEY from .env]' },
 });
 
 // After
 const API_CONFIG = {
   COLLECTION_PATH: '/collections/properties/documents/search',
-  API_KEY: 'my-api-key',
+  API_KEY: '[TYPESENSE_API_KEY from .env]',
 };
 
 const response = await request.get(API_CONFIG.COLLECTION_PATH, {

@@ -6,12 +6,12 @@ require('dotenv').config();
 
 // PostgreSQL Database Configuration
 const DB_CONFIG = {
-  type: 'postgresql',
-  host: '74.243.236.83',
-  port: 5433,
-  user: 'postgres',
-  password: 'xld1IaeG0vqm',
-  database: 'aqary',
+  type: process.env.DB_TYPE || 'postgresql',
+  host: process.env.DB_HOST,
+  port: parseInt(process.env.DB_PORT) || 5432,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_DATABASE,
   tables: ['projects', 'property', 'phases'],
   ssl: false,
 };

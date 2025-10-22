@@ -5,19 +5,20 @@ require('dotenv').config();
 
 // Configuration for API and Database
 const API_CONFIG = {
-  COLLECTION_PATH: '/collections/properties/documents/search',
-  API_KEY: 'my-api-key',
+  COLLECTION_PATH:
+    process.env.TYPESENSE_COLLECTION_PATH || '/collections/properties/documents/search',
+  API_KEY: process.env.TYPESENSE_API_KEY,
   PER_PAGE: 250,
 };
 
 // PostgreSQL Database Configuration
 const DB_CONFIG = {
-  type: 'postgresql',
-  host: '74.243.236.83',
-  port: 5433,
-  user: 'postgres',
-  password: 'xld1IaeG0vqm',
-  database: 'aqary',
+  type: process.env.DB_TYPE || 'postgresql',
+  host: process.env.DB_HOST,
+  port: parseInt(process.env.DB_PORT) || 5432,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_DATABASE,
   tables: ['projects', 'property', 'phases'], // Multiple tables to validate against
   ssl: false,
 };

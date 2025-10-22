@@ -2,10 +2,12 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const { parse } = require('csv-parse/sync');
 const path = require('path');
+require('dotenv').config();
 
 const API_CONFIG = {
-  COLLECTION_PATH: '/collections/properties/documents/search',
-  API_KEY: 'my-api-key',
+  COLLECTION_PATH:
+    process.env.TYPESENSE_COLLECTION_PATH || '/collections/properties/documents/search',
+  API_KEY: process.env.TYPESENSE_API_KEY,
   PER_PAGE: 250,
 };
 

@@ -1,5 +1,6 @@
 // @ts-check
 const { defineConfig } = require('@playwright/test');
+require('dotenv').config();
 
 module.exports = defineConfig({
   testDir: './tests',
@@ -10,7 +11,7 @@ module.exports = defineConfig({
   reporter: [['html'], ['list'], ['allure-playwright', { outputFolder: 'allure-results' }]],
   use: {
     trace: 'on-first-retry',
-    baseURL: 'http://192.168.1.207:8108',
+    baseURL: process.env.TYPESENSE_API_URL,
   },
   projects: [
     {

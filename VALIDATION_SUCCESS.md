@@ -191,7 +191,7 @@ Your validation system is working perfectly. Consider:
 ---
 
 **Validation Date:** ${new Date().toISOString()}  
-**API Endpoint:** http://192.168.1.207:8108/collections/properties/documents/search  
+**API Endpoint:** [TYPESENSE_API_URL from .env]/collections/properties/documents/search  
 **Total API Records:** 142 (all valid)  
 **Total Blocked Records:** 119 (all correctly excluded)
 

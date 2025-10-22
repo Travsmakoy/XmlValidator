@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 const { parse } = require('csv-parse/sync');
+require('dotenv').config();
 
 /**
  * XML Combined Validation Suite
@@ -14,17 +15,17 @@ const { parse } = require('csv-parse/sync');
 
 // Configuration
 const XML_CONFIG = {
-  URL: 'https://aqaryproperty.com/investment/investment/project.xml',
+  URL: process.env.XML_FEED_URL || 'https://aqaryproperty.com/investment/investment/project.xml',
   TIMEOUT: 30000, // 30 seconds for XML fetch
 };
 
 const DB_CONFIG = {
-  type: 'postgresql',
-  host: '74.243.236.83',
-  port: 5433,
-  user: 'postgres',
-  password: 'xld1IaeG0vqm',
-  database: 'aqary',
+  type: process.env.DB_TYPE || 'postgresql',
+  host: process.env.DB_HOST,
+  port: parseInt(process.env.DB_PORT) || 5432,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_DATABASE,
   tables: ['projects', 'property', 'phases'],
   ssl: false,
 };
